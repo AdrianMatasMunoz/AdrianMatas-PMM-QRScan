@@ -1,5 +1,7 @@
 import 'dart:convert';
 
+import 'package:google_maps_flutter/google_maps_flutter.dart' show LatLng;
+
 class ScanModel {
     int? id;
     String? tipus;
@@ -15,6 +17,11 @@ class ScanModel {
       } else {
         tipus = "geo";
       }
+    }
+
+    LatLng getLatLng() {
+      final latLngSplit = valor.substring(4).split(",");
+      return LatLng(double.parse(latLngSplit[0]), double.parse(latLngSplit[1]));
     }
 
     factory ScanModel.fromJson(String str) => ScanModel.fromMap(json.decode(str));
