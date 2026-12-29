@@ -1,8 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:provider/provider.dart';
-import 'package:qr_scan/models/scan_model.dart';
-import 'package:qr_scan/providers/scan_list_provider.dart';
-import 'package:qr_scan/utils/utils.dart';
+import 'package:qr_scan/screens/qr_scan_screen.dart';
 
 class ScanButton extends StatelessWidget {
   const ScanButton({Key? key}) : super(key: key);
@@ -15,11 +12,13 @@ class ScanButton extends StatelessWidget {
         Icons.filter_center_focus,
       ),
       onPressed: () {
-        print('Botó polsat!');
-        String nouScan = "geo:39.7259275,2.913616";
-        final scanListProvider = Provider.of<ScanListProvider>(context, listen: false);
-        scanListProvider.nouScan(nouScan);
-        launchURL(context, ScanModel(valor: nouScan));
+        // He hagut d'emprar una altra dependencia.
+        // flutter_barcode_scanner estaba obsolet i no deixaba compilar.
+        Navigator.of(context).push(
+          MaterialPageRoute<void>(
+            builder: (context) => const QRScanScreen()
+          )
+        );
       },
     );
   }

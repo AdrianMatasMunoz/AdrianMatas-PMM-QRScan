@@ -21,7 +21,8 @@ class ScanModel {
 
     String? get url {
       if(tipus == "http") {
-        return valor.split("://")[1];
+        String fix = valor.split("://")[1];
+        return fix.endsWith("/") ? fix.substring(0, fix.length-1) : fix;
       }
       return null;
     }

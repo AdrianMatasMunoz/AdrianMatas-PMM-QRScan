@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import 'package:qr_scan/models/scan_model.dart';
 import 'package:qr_scan/providers/scan_list_provider.dart';
 import 'package:qr_scan/utils/utils.dart';
 
@@ -11,7 +12,7 @@ class ScanTiles extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final scanListProvider = Provider.of<ScanListProvider>(context);
-    final scans = scanListProvider.scans;
+    List<ScanModel> scans = scanListProvider.scans;
     return ListView.builder(
       itemCount: scans.length,
       itemBuilder: (
@@ -37,7 +38,10 @@ class ScanTiles extends StatelessWidget {
             ),
             alignment: Alignment.centerRight,
           ),
-          onDismissed: (_) => scanListProvider.esborraPerId(scans[index].id!),
+          onDismissed: (_) {
+            scanListProvider.esborraPerId(scans[index].id!);
+            scans = scanListProvider.scans;
+          }
         )
       ),
     );
