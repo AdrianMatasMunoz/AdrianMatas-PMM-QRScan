@@ -16,7 +16,7 @@ class ScanButton extends StatelessWidget {
       ),
       onPressed: () {
         print('Botó polsat!');
-        String nouScan = "https://paucasesnovescifp.cat";
+        String nouScan = "geo:39.7259275,2.913616";
         final scanListProvider = Provider.of<ScanListProvider>(context, listen: false);
         scanListProvider.nouScan(nouScan);
         launchURL(context, ScanModel(valor: nouScan));

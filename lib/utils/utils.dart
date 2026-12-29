@@ -3,9 +3,8 @@ import 'package:qr_scan/models/scan_model.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 void launchURL(BuildContext context, ScanModel scan) async{
-  final url = scan.valor;
   if(scan.tipus == "http") {
-    if(!await launchUrl(Uri.http(scan.valor))) throw 'Could not launch $url';
+    if(!await launchUrl(Uri.http(scan.url!))) throw 'Could not launch ${scan.valor}';
   } else {
     Navigator.pushNamed(context, "mapa", arguments: scan);
   }

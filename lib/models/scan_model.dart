@@ -12,11 +12,18 @@ class ScanModel {
         this.tipus,
         required this.valor,
     }) {
-      if(valor.contains("http")) {
+      if(valor.startsWith("http")) {
         tipus = "http";
       } else {
         tipus = "geo";
       }
+    }
+
+    String? get url {
+      if(tipus == "http") {
+        return valor.split("://")[1];
+      }
+      return null;
     }
 
     LatLng getLatLng() {
